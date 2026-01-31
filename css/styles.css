@@ -1,0 +1,394 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* ================= HEADER ================= */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: rgb(238, 243, 243);
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.nav a {
+  color: #fde047;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ================= HERO INICIO ================= */
+.hero {
+  height: 100vh;
+  background-image: url("../assets/img/inicio.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CAPA OSCURA */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(97, 27, 226, 0.55);
+}
+
+/* CONTENIDO */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: rgb(231, 231, 236);
+  text-align: center;
+  max-width: 800px;
+  padding: 40px;
+  background: rgba(84, 22, 199, 0.55);
+  border-radius: 15px;
+  animation: fadeUp 1s ease-out;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+}
+
+/* BOTÓN GENERAL */
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: rgb(9, 35, 151);
+  color: rgb(251, 255, 0);
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.btn:hover {
+  background: #e44f0a;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+  background: #6742ee;
+  color: rgb(38, 120, 168);
+  text-align: center;
+  padding: 10px;
+}
+
+/* ================= ANIMACIÓN ================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .header {
+    flex-direction: column;
+  }
+
+  .nav {
+    margin-top: 10px;
+  }
+}
+
+/* ================= FORMULARIOS ================= */
+.form-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 120px;
+}
+
+.event-form {
+  background: rgb(98, 71, 219);
+  padding: 30px;
+  width: 100%;
+  max-width: 900px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.event-form h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.event-form input,
+.event-form textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid lch(29.42% 87.83 305.33);
+  font-size: 14px;
+}
+
+.event-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.event-form .btn {
+  background: black;
+  color: rgb(21, 43, 170);
+  padding: 12px 25px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.event-form .btn:hover {
+  background: #333;
+}
+
+/* =================================================
+   =============== EVENTOS ==========================
+   ================================================= */
+
+/* ===== PORTADA EVENTOS ===== */
+.hero-eventos {
+  position: relative;
+  height: 75vh;
+  width: 100%;
+  background-image: url("../assets/img/MomentumEvento.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin-top: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-eventos .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 1;
+}
+
+.hero-eventos .hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: rgba(244, 247, 245, 0.856);
+  background: rgba(0,0,0,0.5);
+  padding: 40px;
+  border-radius: 16px;
+}
+
+/* ===== CONTENEDOR EVENTOS ===== */
+.eventos-container {
+  position: relative;
+  padding: 80px 5% 100px;
+  background: linear-gradient(270deg, #0b94cf, #203a43, #2c5364);
+  background-size: 600% 600%;
+  animation: fondoAnimado 15s ease infinite;
+  overflow: hidden;
+}
+
+.eventos-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,0,150,0.25), transparent 40%),
+    radial-gradient(circle at 80% 40%, rgba(0,200,255,0.25), transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(255,255,0,0.2), transparent 40%);
+  animation: luces 10s ease-in-out infinite;
+  z-index: 0;
+}
+
+/* GRID */
+.eventos-grid {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* TARJETAS */
+.evento-card {
+  width: 320px;
+  background: hsl(247, 31%, 94%);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+
+.evento-card:hover {
+  transform: translateY(-8px);
+}
+
+.evento-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.evento-info {
+  padding: 20px;
+}
+
+.destacado {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgb(206, 205, 204);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* ANIMACIONES */
+@keyframes fondoAnimado {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes luces {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+  100% { transform: translateY(0); }
+}
+
+/* ================= HEADER EVENTOS / CREAR / MIS / CONTACTO ================= */
+
+.page-eventos .header {
+  background: linear-gradient(270deg, #5c63c9, #203a43, #2c5364);
+  background-size: 600% 600%;
+  animation: headerEventos 15s ease infinite;
+  border-bottom: 1px solid #f1ececea;
+}
+
+@keyframes headerEventos {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.page-eventos .nav a {
+  color: #e6bd08;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.page-eventos .nav a:hover {
+  color: #6dc3dd;
+  transform: translateY(-2px);
+}
+
+.page-eventos .logo {
+  color: #f0eded;
+}
+/* ===============================
+   FONDO EVENTOS (TODAS LAS PÁGINAS)
+=================================*/
+.page-eventos {
+  background: linear-gradient(120deg, #ced3df, #2d5aa1);
+  min-height: 100vh;
+  color: #0a0a0a;
+}
+
+/* ===============================
+   MENÚ MISMO COLOR QUE EVENTOS
+=================================*/
+.page-eventos header,
+.page-eventos .header {
+  background:lch(29.09% 63.17 307.05)
+  backdrop-filter blur(10px);
+}
+
+/* Links del menú */
+.page-eventos nav a {
+  color: hsl(263, 53%, 27%);
+}
+
+.page-eventos nav a:hover,
+.page-eventos nav a.active {
+  color: #6f3ebe;
+}
+
+/* ===============================
+   CONTENEDORES (NO TOCA TARJETAS)
+=================================*/
+.page-eventos .container {
+  background: transparent;
+}
+.header {
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.header.scrolled {
+  background: rgba(15, 32, 39, 0.95);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+.nav a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -6px;
+  left: 0;
+  background: #fde047;
+  transition: width 0.3s ease;
+}
+
+.nav a:hover::after,
+.nav a.active::after {
+  width: 100%;
+}
